@@ -55,6 +55,29 @@
         <div
           class="group relative w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg xl:max-w-xl mx-auto bg-white border border-gray-200 rounded-xl shadow-md dark:bg-gray-800 dark:border-gray-700 flex flex-col h-[25rem]">
           <div class="relative overflow-hidden rounded-t-xl h-56">
+            <img :src="'images/ebet-oss.png'" alt="EBET OSS Online Portal"
+              class="w-full h-full object-cover transition duration-300 group-hover:scale-110" />
+          </div>
+          <div class="p-4 flex flex-col space-y-2 flex-1">
+            <a href="https://ebet-oss.tesda.gov.ph/" target="_blank"
+              class="text-orange-500 font-bold text-md flex items-center gap-2 hover:underline">
+              <i class="fa fa-link"></i>
+              EBET OSS Online Portal
+            </a>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-snug line-clamp-5">
+              TESDA's one-stop shop for Enterprise-Based Education and Training,
+              where enterprises register and BIR officers have dedicated access.
+              I serve as the
+              <span class="text-orange-500">Project Manager</span>, working with
+              the development team.
+            </p>
+          </div>
+        </div>
+      </SwiperSlide>
+      <SwiperSlide>
+        <div
+          class="group relative w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg xl:max-w-xl mx-auto bg-white border border-gray-200 rounded-xl shadow-md dark:bg-gray-800 dark:border-gray-700 flex flex-col h-[25rem]">
+          <div class="relative overflow-hidden rounded-t-xl h-56">
             <img :src="'images/bsrs.png'" alt="Biometric Attendance System"
               class="w-full h-full object-cover transition duration-300 group-hover:scale-110" />
           </div>
