@@ -69,7 +69,8 @@
   transform: translateY(110%);
 }
 
-.motion-ok [data-hero-fade] {
+.motion-ok [data-hero-fade],
+.motion-ok .id-drop {
   opacity: 0;
 }
 

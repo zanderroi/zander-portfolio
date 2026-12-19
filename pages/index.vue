@@ -9,7 +9,7 @@
       </div>
 
       <div class="hero-inner container-x relative grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
-        <div class="lg:col-span-7">
+        <div class="relative z-10 lg:col-span-7">
           <p data-hero-fade class="section-label mb-6 flex items-center gap-3">
             <span class="h-px w-8 bg-accent" />Hi, I'm Zander!
           </p>
@@ -39,32 +39,9 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5">
-          <div data-hero-fade class="relative mx-auto w-[min(76vw,22rem)] lg:ml-auto lg:mr-0 lg:w-full lg:max-w-[25rem]">
-            <div class="hero-photo relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-200 shadow-[0_40px_120px_-30px_rgba(249,115,22,0.45)]">
-              <img src="/images/profile.jpg" alt="Portrait of Zander Roi Tabelona"
-                class="hero-photo-img h-full w-full object-cover" width="600" height="600" fetchpriority="high" />
-              <div class="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
-              <p class="absolute bottom-4 right-4 flex items-center gap-2 font-mono text-[11px] text-white/90 sm:text-xs">
-                <span class="h-2 w-2 rounded-full bg-accent" /> IT Project Manager · Developer
-              </p>
-            </div>
-
-            <!-- Spinning badge: rotation is tied to scroll position -->
-            <div class="absolute -bottom-10 -left-8 grid h-28 w-28 place-items-center rounded-full border border-white/10 bg-ink-900/90 backdrop-blur sm:h-32 sm:w-32 lg:-left-14">
-              <svg viewBox="0 0 100 100" class="hero-badge absolute inset-0 h-full w-full text-zinc-300" aria-hidden="true">
-                <defs>
-                  <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
-                </defs>
-                <text class="font-mono uppercase" font-size="8" fill="currentColor">
-                  <textPath href="#badge-circle" textLength="236" lengthAdjust="spacing">
-                    Project Manager • Developer • UI/UX •
-                  </textPath>
-                </text>
-              </svg>
-              <font-awesome-icon icon="arrow-down" class="text-accent" />
-            </div>
-          </div>
+        <!-- ID card on a lanyard; the strap runs behind the text column on small screens -->
+        <div class="pb-6 pt-14 lg:col-span-5 lg:pb-0 lg:pt-16">
+          <IdCard />
         </div>
       </div>
 

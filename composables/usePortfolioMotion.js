@@ -24,6 +24,7 @@ export function usePortfolioMotion(rootRef) {
     // The pinned section goes first: triggers further down depend on the space its pin adds.
     mm.add(DESKTOP, () => workHorizontal(q));
     mm.add(MOBILE, () => workStacked(q));
+    mm.add(`(hover: hover) and (pointer: fine) and ${MOTION}`, () => idCardTilt(q));
 
     mm.add(MOTION, () => {
       heroIntro(q);
@@ -51,6 +52,9 @@ function heroIntro(q) {
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.15 });
   tl.fromTo(q('.hero-char'), { y: 0, yPercent: 110 }, { yPercent: 0, duration: 1.3, stagger: 0.035 })
     .fromTo(q('[data-hero-fade]'), { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, stagger: 0.1 }, 0.45)
+    // ID card drops in on its lanyard, then swings until it settles.
+    .fromTo(q('.id-drop'), { yPercent: -110, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.3, ease: 'power4.out' }, 0.25)
+    .fromTo(q('.id-swing'), { rotation: -9 }, { rotation: 0, duration: 2.8, ease: 'elastic.out(1, 0.25)' }, 0.95)
     .fromTo(q('.hero-photo-img'), { scale: 1.35 }, { scale: 1, duration: 1.8 }, 0.45);
   // Inline styles now own the start state, so the pre-paint CSS hide can go.
   document.documentElement.classList.remove('motion-ok');
@@ -63,7 +67,27 @@ function heroScroll(q) {
   q('.hero-line').forEach((line, i) => {
     gsap.to(line, { xPercent: i % 2 ? 12 : -12, ease: 'none', scrollTrigger: scrub });
   });
-  gsap.to(q('.hero-photo'), { yPercent: 18, rotate: 4, scale: 0.92, ease: 'none', scrollTrigger: scrub });
+  gsap.to(q('.hero-photo'), { yPercent: 14, ease: 'none', scrollTrigger: scrub });
+
+  // Pendulum: scroll speed kicks the card sideways, then it swings back to rest.
+  const swing = q('.id-swing')[0];
+  if (swing) {
+    ScrollTrigger.create({
+      trigger: hero,
+      start: 'top top',
+      end: 'bottom top',
+      onUpdate: (self) => {
+        const kick = gsap.utils.clamp(-12, 12, self.getVelocity() / -160);
+        gsap.to(swing, {
+          rotation: kick,
+          duration: 0.35,
+          ease: 'power2.out',
+          overwrite: true,
+          onComplete: () => gsap.to(swing, { rotation: 0, duration: 2.4, ease: 'elastic.out(1, 0.22)' }),
+        });
+      },
+    });
+  }
   gsap.to(q('.hero-inner'), { autoAlpha: 0.15, ease: 'none', scrollTrigger: { ...scrub, start: 'center top' } });
   gsap.to(q('.hero-badge'), { rotate: 300, ease: 'none', scrollTrigger: scrub });
 
@@ -71,6 +95,41 @@ function heroScroll(q) {
     const speed = parseFloat(el.dataset.speed);
     gsap.to(el, { y: (1 - speed) * 400, ease: 'none', scrollTrigger: scrub });
   });
+}
+
+// Desktop only: the card tilts toward the pointer and its holographic sheen slides with it.
+function idCardTilt(q) {
+  const tilt = q('.id-tilt')[0];
+  const card = q('.id-card')[0];
+  if (!tilt || !card) return;
+
+  gsap.set(tilt, { transformPerspective: 900 });
+  const rotX = gsap.quickTo(tilt, 'rotationX', { duration: 0.6, ease: 'power3.out' });
+  const rotY = gsap.quickTo(tilt, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+
+  const onMove = (e) => {
+    const r = tilt.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width; // 0..1
+    const y = (e.clientY - r.top) / r.height;
+    rotY((x - 0.5) * 22);
+    rotX((0.5 - y) * 16);
+    card.style.setProperty('--sx', `${x * 100}%`);
+    card.style.setProperty('--sy', `${y * 100}%`);
+  };
+  const onLeave = () => {
+    rotX(0);
+    rotY(0);
+    card.style.removeProperty('--sx');
+    card.style.removeProperty('--sy');
+  };
+
+  tilt.addEventListener('pointermove', onMove);
+  tilt.addEventListener('pointerleave', onLeave);
+  return () => {
+    tilt.removeEventListener('pointermove', onMove);
+    tilt.removeEventListener('pointerleave', onLeave);
+    onLeave();
+  };
 }
 
 /* ---------- Generic reveals ---------- */
