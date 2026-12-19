@@ -1,491 +1,358 @@
 <template>
-  <div class="flex flex-col justify-center items-center p-2">
-    <!-- <div class="bg-yellow-100 text-yellow-800 px-4 py-2 rounded mb-4">
-      🚧 Website under construction. Updates coming soon!
-    </div> -->
-    <div class="flex flex-col space-y-4 md:flex-row md:space-x-8 justify-center items-center p-2 md:p-4">
-      <div class="bg-white p-4 rounded-xl max-w-3xl animate-slideInLeft h-auto shadow-xl shadow-gray-300">
-        <div class="flex space-x-2 border-b border-gray-300 pb-4">
-          <div class="w-4 h-4 rounded-full bg-red-500"></div>
-          <div class="w-4 h-4 rounded-full bg-yellow-500"></div>
-          <div class="w-4 h-4 rounded-full bg-green-500"></div>
-        </div>
+  <div ref="root">
+    <!-- ============ HERO ============ -->
+    <section id="top" class="relative flex min-h-[100svh] items-center overflow-hidden pb-20 pt-28 sm:pt-32">
+      <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div class="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
+        <div data-speed="0.5" class="absolute -left-40 top-0 h-[30rem] w-[30rem] rounded-full bg-accent/25 blur-[120px]" />
+        <div data-speed="1.5" class="absolute -right-24 bottom-0 h-[26rem] w-[26rem] rounded-full bg-amber-400/10 blur-[120px]" />
+      </div>
 
-        <h1 class="text-gray-800 text-lg md:text-3xl mt-2 mb-4">
-          Hi, I'm Zander!
-        </h1>
-        <p class="text-gray-600 text-sm md:text-md mb-4">
-          I’m an IT Project Manager specializing in translating complex business requirements into high-impact digital
-          solutions. Leveraging hands-on development experience, I bridge technical execution and stakeholder strategy
-          to keep projects on track.
-        </p>
-        <!-- Button to view the CV -->
-        <button class="bg-indigo-700 px-4 py-2 rounded-md text-white hover:bg-gray-800" @click="showCV">
-          <font-awesome-icon icon="circle-info" class="mr-2" />View CV
-        </button>
+      <div class="hero-inner container-x relative grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
+        <div class="lg:col-span-7">
+          <p data-hero-fade class="section-label mb-6 flex items-center gap-3">
+            <span class="h-px w-8 bg-accent" />Hi, I'm Zander!
+          </p>
 
-        <!-- Modal -->
-        <div v-if="isCVVisible" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-          <div class="bg-white w-full max-w-3xl p-4 rounded-md shadow-lg relative">
-            <!-- Close button -->
-            <button class="absolute top-2 right-2 text-gray-600 hover:text-gray-800" @click="closeCV">
-              <font-awesome-icon icon="times" />
+          <h1 class="text-[clamp(3.25rem,16vw,7rem)] font-bold leading-[0.88] tracking-tighter lg:text-[clamp(5rem,8.2vw,8rem)]">
+            <span class="sr-only">Zander Roi Tabelona</span>
+            <span v-for="(line, li) in nameLines" :key="line.text" aria-hidden="true" class="block overflow-hidden pb-[0.08em]">
+              <span class="hero-line block" :class="line.class">
+                <span v-for="(ch, ci) in line.text" :key="ci" class="hero-char inline-block">{{ ch }}</span>
+                <span v-if="li === nameLines.length - 1" class="hero-char inline-block text-accent">.</span>
+              </span>
+            </span>
+          </h1>
+
+          <p data-hero-fade class="mt-8 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+            <span class="text-zinc-100">IT Project Manager</span> with hands-on development experience, bridging
+            stakeholder strategy and technical execution to ship digital solutions that matter.
+          </p>
+
+          <div data-hero-fade class="mt-10 flex flex-wrap items-center gap-3">
+            <button class="btn-primary" @click="scrollTo('work')">
+              See my work <font-awesome-icon icon="arrow-down" class="text-xs" />
             </button>
+            <button class="btn-ghost" @click="cvOpen = true">
+              <font-awesome-icon icon="file-lines" class="text-xs" /> View CV
+            </button>
+          </div>
+        </div>
 
-            <!-- Iframe to display the PDF -->
-            <iframe :src="'file/cv.pdf'" class="w-full h-[500px] border rounded-md" frameborder="0"></iframe>
+        <div class="lg:col-span-5">
+          <div data-hero-fade class="relative mx-auto w-[min(76vw,22rem)] lg:ml-auto lg:mr-0 lg:w-full lg:max-w-[25rem]">
+            <div class="hero-photo relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-200 shadow-[0_40px_120px_-30px_rgba(249,115,22,0.45)]">
+              <img src="/images/profile.jpg" alt="Portrait of Zander Roi Tabelona"
+                class="hero-photo-img h-full w-full object-cover" width="600" height="600" fetchpriority="high" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
+              <p class="absolute bottom-4 right-4 flex items-center gap-2 font-mono text-[11px] text-white/90 sm:text-xs">
+                <span class="h-2 w-2 rounded-full bg-accent" /> IT Project Manager · Developer
+              </p>
+            </div>
+
+            <!-- Spinning badge: rotation is tied to scroll position -->
+            <div class="absolute -bottom-10 -left-8 grid h-28 w-28 place-items-center rounded-full border border-white/10 bg-ink-900/90 backdrop-blur sm:h-32 sm:w-32 lg:-left-14">
+              <svg viewBox="0 0 100 100" class="hero-badge absolute inset-0 h-full w-full text-zinc-300" aria-hidden="true">
+                <defs>
+                  <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+                </defs>
+                <text class="font-mono uppercase" font-size="8" fill="currentColor">
+                  <textPath href="#badge-circle" textLength="236" lengthAdjust="spacing">
+                    Project Manager • Developer • UI/UX •
+                  </textPath>
+                </text>
+              </svg>
+              <font-awesome-icon icon="arrow-down" class="text-accent" />
+            </div>
           </div>
         </div>
       </div>
-      <div class="hidden md:block md:w-full h-64 justify-center items-center">
-        <div
-          class="w-64 h-64 p-1 bg-orange-500 shadow-xl rounded-[40%] overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-[0_0_25px_#f97316]">
-          <img :src="'/images/profile.jpg'" alt="Zander" class="w-full h-full object-cover rounded-[40%]" />
+
+      <div class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 lg:flex" aria-hidden="true">
+        <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">Scroll</span>
+        <span class="relative h-12 w-px overflow-hidden bg-white/10">
+          <span class="scroll-line absolute inset-0 bg-accent" />
+        </span>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee relative overflow-hidden py-14 sm:py-20" aria-hidden="true">
+      <div class="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[3deg] border-y border-white/10 bg-ink-800 py-3 sm:py-4">
+        <div class="marquee-row flex w-max gap-8 whitespace-nowrap text-2xl font-bold text-zinc-600 sm:text-4xl" data-dir="1">
+          <template v-for="n in 4" :key="`a${n}`">
+            <span v-for="word in marqueeWords" :key="`a${n}${word}`" class="flex items-center gap-8">{{ word }}<span class="text-accent/60">✦</span></span>
+          </template>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Carousel -->
-  <div class="px-4 sm:px-8 py-8 flex flex-col justify-center items-center mt-4">
-    <h3 class="text-4xl text-center font-semibold text-gray-800">Projects</h3>
-    <Swiper :modules="[Navigation]" :slides-per-view="1" :space-between="20"
-      :breakpoints="{ 768: { slidesPerView: 3 } }" navigation class="mt-4 w-full flex justify-center">
-      <SwiperSlide>
-        <div
-          class="group relative w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg xl:max-w-xl mx-auto bg-white border border-gray-200 rounded-xl shadow-md dark:bg-gray-800 dark:border-gray-700 flex flex-col h-[25rem]">
-          <div class="relative overflow-hidden rounded-t-xl h-56">
-            <img :src="'images/ebet-oss.png'" alt="EBET OSS Online Portal"
-              class="w-full h-full object-cover transition duration-300 group-hover:scale-110" />
-          </div>
-          <div class="p-4 flex flex-col space-y-2 flex-1">
-            <a href="https://ebet-oss.tesda.gov.ph/" target="_blank"
-              class="text-orange-500 font-bold text-md flex items-center gap-2 hover:underline">
-              <i class="fa fa-link"></i>
-              EBET OSS Online Portal
-            </a>
-            <p class="text-sm text-gray-600 dark:text-gray-300 leading-snug line-clamp-5">
-              TESDA's one-stop shop for Enterprise-Based Education and Training,
-              where enterprises register and BIR officers have dedicated access.
-              I serve as the
-              <span class="text-orange-500">Project Manager</span>, working with
-              the development team.
-            </p>
-          </div>
+      <div class="relative mx-[-5%] -rotate-[2deg] bg-accent py-3 text-ink-950 sm:py-4">
+        <div class="marquee-row flex w-max gap-8 whitespace-nowrap text-2xl font-bold sm:text-4xl" data-dir="-1">
+          <template v-for="n in 4" :key="`b${n}`">
+            <span v-for="word in marqueeWords" :key="`b${n}${word}`" class="flex items-center gap-8">{{ word }}<span>✦</span></span>
+          </template>
         </div>
-      </SwiperSlide>
-      <SwiperSlide>
-        <div
-          class="group relative w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg xl:max-w-xl mx-auto bg-white border border-gray-200 rounded-xl shadow-md dark:bg-gray-800 dark:border-gray-700 flex flex-col h-[25rem]">
-          <div class="relative overflow-hidden rounded-t-xl h-56">
-            <img :src="'images/bsrs.png'" alt="Biometric Attendance System"
-              class="w-full h-full object-cover transition duration-300 group-hover:scale-110" />
-          </div>
-          <div class="p-4 flex flex-col space-y-2 flex-1">
-            <a href="https://bsrs.tesda.gov.ph/" target="_blank"
-              class="text-orange-500 font-bold text-md flex items-center gap-2 hover:underline">
-              <i class="fa fa-link"></i>
-              Biometric Attendance System
-            </a>
-            <p class="text-sm text-gray-600 dark:text-gray-300 leading-snug line-clamp-5">
-              A
-              <span class="text-orange-500">Laravel-based</span> Biometric
-              Scholarship Registration System for TESDA. While not part of the
-              initial development, I was responsible for system enhancements and
-              implementing additional features.
-            </p>
-          </div>
-        </div>
-      </SwiperSlide>
-      <SwiperSlide>
-        <div
-          class="group relative w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg xl:max-w-xl mx-auto bg-white border border-gray-200 rounded-xl shadow-md dark:bg-gray-800 dark:border-gray-700 flex flex-col h-[25rem]">
-          <div class="relative overflow-hidden rounded-t-xl h-56">
-            <img :src="'images/inventory.png'" alt="Inventory Management System"
-              class="w-full h-full object-cover transition duration-300 group-hover:scale-110" />
-          </div>
-          <div class="p-4 flex flex-col space-y-2 flex-1">
-            <a href="#" target="_blank"
-              class="text-orange-500 font-bold text-md flex items-center gap-2 hover:underline">
-              <i class="fa fa-link"></i>
-              Inventory Management System
-            </a>
-            <p class="text-sm text-gray-600 dark:text-gray-300 leading-snug line-clamp-5">
-              A full-stack <span class="text-orange-500">Laravel</span> and
-              <span class="text-orange-500">NuxtJS</span> powered inventory
-              system developed for the Philippine Merchant Marine Academy,
-              enabling efficient tracking, management, and reporting of
-              government-owned assets.
-            </p>
-          </div>
-        </div>
-      </SwiperSlide>
-
-      <SwiperSlide>
-        <div
-          class="group relative w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg xl:max-w-xl mx-auto bg-white border border-gray-200 rounded-xl shadow-md dark:bg-gray-800 dark:border-gray-700 flex flex-col h-[25rem]">
-          <div class="relative overflow-hidden rounded-t-xl h-56">
-            <img :src="'images/registrar.jpeg'" alt="Registrar Management System"
-              class="w-full h-full object-cover transition duration-300 group-hover:scale-110" />
-          </div>
-          <div class="p-4 flex flex-col space-y-2 flex-1">
-            <a href="#" target="_blank"
-              class="text-orange-500 font-bold text-md flex items-center gap-2 hover:underline">
-              <i class="fa fa-link"></i>
-              Registrar Management System
-            </a>
-            <p class="text-sm text-gray-600 dark:text-gray-300 leading-snug line-clamp-5">
-              A full-stack <span class="text-orange-500">Laravel</span> and
-              <span class="text-orange-500">NuxtJS</span> powered registrar
-              system developed for the Philippine Merchant Marine Academy,
-              designed to streamline student records, enrollment processes, and
-              academic reporting.
-            </p>
-          </div>
-        </div>
-      </SwiperSlide>
-      <SwiperSlide>
-        <div
-          class="group relative w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg xl:max-w-xl mx-auto bg-white border border-gray-200 rounded-xl shadow-md dark:bg-gray-800 dark:border-gray-700 flex flex-col h-[25rem]">
-          <div class="relative overflow-hidden rounded-t-xl h-56">
-            <img :src="'images/Tara.png'" alt="Car Rental Website"
-              class="w-full h-full object-cover transition duration-300 group-hover:scale-110" />
-          </div>
-          <div class="p-4 flex flex-col space-y-2 flex-1">
-            <a href="https://tara-rentals-front.vercel.app/#/" target="_blank"
-              class="text-orange-500 font-bold text-lg flex items-center gap-2 hover:underline">
-              <i class="fa fa-link"></i>
-              Car Rental Website
-            </a>
-            <p class="text-sm text-gray-600 dark:text-gray-300 leading-snug line-clamp-4">
-              A modern car rental platform built using
-              <span class="text-orange-500">VueJS</span> with a responsive
-              interface, booking management, and user-friendly design.
-            </p>
-          </div>
-        </div>
-      </SwiperSlide>
-
-      <SwiperSlide>
-        <div
-          class="group relative w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg xl:max-w-xl mx-auto bg-white border border-gray-200 rounded-xl shadow-md dark:bg-gray-800 dark:border-gray-700 flex flex-col h-[25rem]">
-          <div class="relative overflow-hidden rounded-t-xl h-56">
-            <img :src="'images/cultural.png'" alt="Cultural Storytelling Website"
-              class="w-full h-full object-cover transition duration-300 group-hover:scale-110" />
-          </div>
-          <div class="p-4 flex flex-col space-y-2 flex-1">
-            <a href="https://rural-royalties-iteration3.vercel.app/" target="_blank"
-              class="text-orange-500 font-bold text-md flex items-center gap-2 hover:underline">
-              <i class="fa fa-link"></i>
-              Cultural Storytelling Website
-            </a>
-            <p class="text-sm text-gray-600 dark:text-gray-300 leading-snug line-clamp-5">
-              A digital platform built using
-              <span class="text-orange-500">NuxtJS</span> that amplifies the
-              voices and stories of Pampanga’s drag queens, highlighting
-              culture, identity, and community through engaging visuals and
-              narratives.
-            </p>
-          </div>
-        </div>
-      </SwiperSlide>
-
-      <SwiperSlide>
-        <div
-          class="group relative w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg xl:max-w-xl mx-auto bg-white border border-gray-200 rounded-xl shadow-md dark:bg-gray-800 dark:border-gray-700 flex flex-col h-[25rem]">
-          <div class="relative overflow-hidden rounded-t-xl h-56">
-            <img :src="'images/mobile-app-design.png'" alt="Analytics Dashboard"
-              class="w-full h-full object-cover transition duration-300 group-hover:scale-110" />
-          </div>
-          <div class="p-4 flex flex-col space-y-2 flex-1">
-            <a href="https://www.figma.com/design/mYFP0GnK54Ph2gwk7ySy30/TARA-Mobile-App?node-id=1-2&t=cxpxy2TirU1UPegk-1"
-              target="_blank" class="text-orange-500 font-bold text-lg flex items-center gap-2 hover:underline">
-              <i class="fa fa-link"></i>
-              Mobile App - UI/UX
-            </a>
-            <p class="text-sm text-gray-600 dark:text-gray-300 leading-snug line-clamp-4">
-              A <span class="text-orange-500">Figma-based</span> mockup of a
-              modern car rental mobile app, designed with a clean interface for
-              easy booking, car browsing, and user-friendly navigation.
-            </p>
-          </div>
-        </div>
-      </SwiperSlide>
-    </Swiper>
-  </div>
-
-  <div class="flex flex-col justify-center items-center p-2" style="min-height: 30rem">
-    <h3 class="text-4xl text-center font-semibold text-gray-800 mb-8 mt-8">
-      Tech Stacks
-    </h3>
-
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center hover:scale-105 transition">
-        <div class="w-16 h-16 flex items-center justify-center bg-gray-100 rounded-full mb-2">
-          <img :src="'icons/css.png'" class="w-10" alt="CSS" />
-        </div>
-        <p class="font-semibold">CSS</p>
-        <p class="text-xs text-gray-500 text-center">
-          3+ years, responsive design
-        </p>
-      </div>
-
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center hover:scale-105 transition">
-        <div class="w-16 h-16 flex items-center justify-center bg-gray-100 rounded-full mb-2">
-          <img :src="'icons/html.png'" class="w-10" alt="HTML" />
-        </div>
-        <p class="font-semibold">HTML</p>
-        <p class="text-xs text-gray-500 text-center">
-          3+ years, semantic structure
-        </p>
-      </div>
-
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center hover:scale-105 transition">
-        <div class="w-16 h-16 flex items-center justify-center bg-gray-100 rounded-full mb-2">
-          <img :src="'icons/laravel.png'" class="w-10" alt="Laravel" />
-        </div>
-        <p class="font-semibold">Laravel</p>
-        <p class="text-xs text-gray-500 text-center">
-          2+ years, APIs & enterprise systems
-        </p>
-      </div>
-
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center hover:scale-105 transition">
-        <div class="w-16 h-16 flex items-center justify-center bg-gray-100 rounded-full mb-2">
-          <img :src="'icons/vue.png'" class="w-10" alt="VueJS" />
-        </div>
-        <p class="font-semibold">VueJS</p>
-        <p class="text-xs text-gray-500 text-center">
-          2 years, SPA & Inertia apps
-        </p>
-      </div>
-
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center hover:scale-105 transition">
-        <div class="w-16 h-16 flex items-center justify-center bg-gray-100 rounded-full mb-2">
-          <img :src="'icons/wordpress.png'" class="w-10" alt="Wordpress" />
-        </div>
-        <p class="font-semibold">Wordpress</p>
-        <p class="text-xs text-gray-500 text-center">
-          1.5 years, themes & plugins
-        </p>
-      </div>
-
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center hover:scale-105 transition">
-        <div class="w-16 h-16 flex items-center justify-center bg-gray-100 rounded-full mb-2">
-          <img :src="'icons/aws.png'" class="w-10" alt="AWS" />
-        </div>
-        <p class="font-semibold">AWS</p>
-        <p class="text-xs text-gray-500 text-center">Basic deployment & S3</p>
-      </div>
-
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center hover:scale-105 transition">
-        <div class="w-16 h-16 flex items-center justify-center bg-gray-100 rounded-full mb-2">
-          <img :src="'icons/mysql.png'" class="w-10" alt="MySQL" />
-        </div>
-        <p class="font-semibold">MySQL</p>
-        <p class="text-xs text-gray-500 text-center">
-          2+ years, relational DB design
-        </p>
       </div>
     </div>
-  </div>
 
-  <div class="flex flex-col items-center p-2">
-    <h3 class="text-4xl mt-8 mb-4 text-center font-semibold text-gray-800">
-      Creative & Marketing Skills
-    </h3>
-
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center hover:scale-105 transition">
-        <div class="w-16 h-16 flex items-center justify-center bg-gray-100 rounded-full mb-2">
-          <img :src="'icons/pr.png'" class="w-10" alt="Premiere Pro" />
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="container-x py-24 sm:py-36">
+      <div class="grid gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-3">
+          <p class="section-label" data-reveal>(01) About</p>
         </div>
-        <p class="font-semibold">Premiere Pro</p>
-        <p class="text-xs text-gray-500 text-center">
-          Video editing for content
+        <div class="lg:col-span-9">
+          <p class="about-text text-[clamp(1.65rem,4.3vw,3.4rem)] font-medium leading-[1.15] tracking-tight">
+            <template v-for="(word, i) in aboutWords" :key="i">
+              <span class="about-word" :class="{ 'text-accent': word.accent }">{{ word.text }}</span>{{ ' ' }}
+            </template>
+          </p>
+
+          <dl class="mt-16 grid grid-cols-3 gap-4 border-t border-white/10 pt-8 sm:gap-8">
+            <div v-for="stat in stats" :key="stat.label" class="flex flex-col-reverse gap-2" data-reveal>
+              <dt class="text-xs leading-snug text-zinc-400 sm:text-sm">{{ stat.label }}</dt>
+              <dd class="text-4xl font-bold tracking-tight sm:text-6xl">
+                <span :data-count="stat.value">{{ stat.value }}</span><span class="text-accent">{{ stat.suffix }}</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section id="work" class="work relative md:h-[100svh] md:overflow-x-auto">
+      <div class="work-track flex flex-col px-5 pb-24 pt-8 sm:px-8 md:h-full md:w-max md:flex-row md:items-center md:gap-8 md:px-12 md:py-0 lg:px-16">
+        <div class="work-intro mb-6 md:mb-0 md:w-[min(34vw,26rem)] md:shrink-0 md:pr-6">
+          <p class="section-label">(02) Selected work</p>
+          <h2 class="section-title mt-5" data-title>
+            <span class="block overflow-hidden pb-[0.06em]"><span class="title-line block">Things I've</span></span>
+            <span class="block overflow-hidden pb-[0.06em]"><span class="title-line block text-accent">led &amp; built.</span></span>
+          </h2>
+          <p class="mt-6 max-w-sm text-zinc-400">
+            Government platforms, enterprise systems and design concepts that I've managed, enhanced or built.
+          </p>
+          <p class="mt-10 hidden items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-zinc-500 md:flex">
+            Keep scrolling <font-awesome-icon icon="arrow-right" class="text-accent" />
+          </p>
+        </div>
+
+        <template v-for="(project, i) in projects" :key="project.title">
+        <!-- Zero-height, non-sticky marker: gives mobile scroll triggers the card's natural position -->
+        <div class="work-marker md:hidden" aria-hidden="true" />
+        <article
+          class="work-card max-md:sticky max-md:top-[calc(5.5rem+var(--i)*0.6rem)] max-md:mt-6 md:w-[min(40vw,32rem)] md:shrink-0"
+          :style="{ '--i': i }">
+          <div class="work-card-inner relative origin-top overflow-hidden rounded-3xl border border-white/10 bg-ink-900">
+            <div class="relative aspect-[16/9] overflow-hidden bg-ink-800 md:aspect-[16/10]">
+              <img :src="project.img" :alt="project.title" class="work-img h-full w-full object-cover"
+                loading="lazy" decoding="async" />
+              <span class="absolute left-4 top-4 rounded-full bg-ink-950/80 px-3 py-1 font-mono text-xs text-zinc-300 backdrop-blur">
+                {{ String(i + 1).padStart(2, '0') }} / {{ String(projects.length).padStart(2, '0') }}
+              </span>
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="flex flex-wrap gap-2">
+                <span v-for="tag in project.tags" :key="tag"
+                  class="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[11px] text-accent">{{ tag }}</span>
+              </div>
+              <h3 class="mt-4 text-xl font-semibold tracking-tight sm:text-2xl">{{ project.title }}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">{{ project.desc }}</p>
+              <a v-if="project.href" :href="project.href" target="_blank" rel="noopener"
+                class="group mt-5 inline-flex items-center gap-2 text-sm font-medium text-zinc-100 transition hover:text-accent">
+                {{ project.cta || 'Visit site' }}
+                <font-awesome-icon icon="arrow-up-right-from-square" class="text-xs transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+              <p v-else class="mt-5 inline-flex items-center gap-2 text-sm text-zinc-500">
+                <font-awesome-icon icon="lock" class="text-xs" /> Internal system
+              </p>
+            </div>
+            <div class="work-shade pointer-events-none absolute inset-0 bg-ink-950 opacity-0" />
+          </div>
+        </article>
+        </template>
+
+        <div class="hidden shrink-0 md:block md:w-[6vw]" aria-hidden="true" />
+      </div>
+
+      <div class="pointer-events-none absolute bottom-8 left-12 right-12 hidden h-px bg-white/10 md:block lg:left-16 lg:right-16">
+        <div class="work-progress h-full origin-left scale-x-0 bg-accent" />
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section id="stack" class="container-x py-24 sm:py-36">
+      <p class="section-label" data-reveal>(03) Toolkit</p>
+      <h2 class="section-title mt-5" data-title>
+        <span class="block overflow-hidden pb-[0.06em]"><span class="title-line block">Tech stack</span></span>
+      </h2>
+      <div class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <SkillCard v-for="skill in techStack" :key="skill.name" :skill="skill" />
+      </div>
+
+      <h3 class="mt-24 text-[clamp(1.75rem,4vw,3rem)] font-bold tracking-tight" data-reveal>
+        Creative <span class="text-accent">&amp;</span> marketing
+      </h3>
+      <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <SkillCard v-for="skill in creative" :key="skill.name" :skill="skill" />
+      </div>
+    </section>
+
+    <!-- ============ GITHUB ============ -->
+    <section id="activity" class="container-x pb-24 sm:pb-36">
+      <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div>
+          <p class="section-label" data-reveal>(04) Activity</p>
+          <h2 class="section-title mt-5" data-title>
+            <span class="block overflow-hidden pb-[0.06em]"><span class="title-line block">On GitHub</span></span>
+          </h2>
+        </div>
+        <div class="self-start sm:self-auto" data-reveal>
+          <a :href="CONTACT.github" target="_blank" rel="noopener" class="btn-ghost">
+            <font-awesome-icon :icon="['fab', 'github']" /> @zanderroi
+          </a>
+        </div>
+      </div>
+      <div class="mt-10">
+        <GithubStats />
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="relative overflow-hidden border-t border-white/10 py-28 sm:py-40">
+      <div class="pointer-events-none absolute left-1/2 top-1/2 h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-[140px]" aria-hidden="true" />
+      <div class="container-x relative">
+        <p class="section-label" data-reveal>(05) Contact</p>
+        <h2 class="contact-heading mt-6 text-[clamp(3rem,13vw,10rem)] font-bold leading-[0.9] tracking-tighter">
+          <span class="contact-line block">Let's build</span>
+          <span class="contact-line block text-accent">something</span>
+          <span class="contact-line text-stroke block">great.</span>
+        </h2>
+        <p class="mt-10 max-w-lg text-zinc-400 sm:text-lg" data-reveal>
+          Have a project in mind, or one that needs to get back on track? I'd love to hear about it.
         </p>
-      </div>
-
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center hover:scale-105 transition">
-        <div class="w-16 h-16 flex items-center justify-center bg-gray-100 rounded-full mb-2">
-          <img :src="'icons/ps.png'" class="w-10" alt="Photoshop" />
+        <div class="mt-10 flex flex-wrap gap-3" data-reveal>
+          <button class="btn-primary max-w-full" @click="copy">
+            <font-awesome-icon :icon="copied ? 'check' : 'copy'" class="text-xs" />
+            <span class="truncate">{{ copied ? 'Email copied!' : CONTACT.email }}</span>
+          </button>
+          <a :href="CONTACT.linkedin" target="_blank" rel="noopener" class="btn-ghost">
+            <font-awesome-icon :icon="['fab', 'linkedin-in']" /> LinkedIn
+          </a>
+          <button class="btn-ghost" @click="cvOpen = true">
+            <font-awesome-icon icon="file-lines" class="text-xs" /> View CV
+          </button>
         </div>
-        <p class="font-semibold">Photoshop</p>
-        <p class="text-xs text-gray-500 text-center">Graphic design & assets</p>
       </div>
-
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center hover:scale-105 transition">
-        <div class="w-16 h-16 flex items-center justify-center bg-gray-100 rounded-full mb-2">
-          <img :src="'icons/canva.png'" class="w-10" alt="Canva" />
-        </div>
-        <p class="font-semibold">Canva</p>
-        <p class="text-xs text-gray-500 text-center">Social media content</p>
-      </div>
-
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center hover:scale-105 transition">
-        <div class="w-16 h-16 flex items-center justify-center bg-gray-100 rounded-full mb-2">
-          <img :src="'icons/figma.webp'" class="w-10" alt="Figma" />
-        </div>
-        <p class="font-semibold">Figma</p>
-        <p class="text-xs text-gray-500 text-center">
-          UI/UX wireframes & prototypes
-        </p>
-      </div>
-    </div>
+    </section>
   </div>
-
-  <h3 class="text-4xl mt-12 mb-4 text-center font-semibold text-gray-800">
-    Recent Activity on GitHub
-  </h3>
-  <GithubStats />
 </template>
 
 <script setup>
-import { Swiper, SwiperSlide } from "swiper/vue";
-import { Navigation } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import { ref, computed, onMounted, onUnmounted, watch } from "vue";
-import GithubStats from "~/components/GithubStats.vue";
+import { CONTACT, useCvModal, useScrollTo, useCopyEmail } from '~/composables/useSite';
+import { usePortfolioMotion } from '~/composables/usePortfolioMotion';
 
-definePageMeta({
-  layout: "default",
-});
+definePageMeta({ layout: 'default' });
 
-const windowWidth = ref(typeof window !== "undefined" ? window.innerWidth : 0);
+const root = ref(null);
+const cvOpen = useCvModal();
+const scrollTo = useScrollTo();
+const { copied, copy } = useCopyEmail();
 
-const itemsToShow = computed(() => (windowWidth.value < 768 ? 1 : 2));
+usePortfolioMotion(root);
 
-// Reactive state for controlling iframe visibility
-const isCVVisible = ref(false);
+const nameLines = [
+  { text: 'Zander', class: '' },
+  { text: 'Roi', class: 'text-stroke text-zinc-500 lg:pl-[0.6em]' },
+  { text: 'Tabelona', class: '' },
+];
 
-// URL of the CV PDF
-const cvUrl = "/path/to/your-cv.pdf"; // Replace with the actual path to your PDF
+const marqueeWords = ['Project Management', 'Laravel', 'NuxtJS', 'VueJS', 'UI/UX', 'Stakeholder Strategy', 'MySQL'];
 
-// Method to show the CV
-const showCV = () => {
-  isCVVisible.value = true;
-};
+const ABOUT =
+  "I'm an IT Project Manager specializing in translating complex business requirements into high-impact digital solutions. Leveraging hands-on development experience, I bridge technical execution and stakeholder strategy to keep projects on track.";
+const ACCENT_WORDS = new Set(['high-impact', 'digital', 'solutions.', 'technical', 'execution', 'stakeholder', 'strategy']);
+const aboutWords = ABOUT.split(' ').map((text) => ({ text, accent: ACCENT_WORDS.has(text) }));
 
-const closeCV = () => {
-  isCVVisible.value = false;
-};
+const stats = [
+  { value: 3, suffix: '+', label: 'Years building for the web' },
+  { value: 7, suffix: '', label: 'Featured projects' },
+  { value: 11, suffix: '', label: 'Tools & technologies' },
+];
 
-watch(isCVVisible, (newValue) => {
-  if (newValue) {
-    document.body.classList.add("overflow-hidden");
-  } else {
-    document.body.classList.remove("overflow-hidden");
-  }
-});
+const projects = [
+  {
+    title: 'EBET OSS Online Portal',
+    img: '/images/ebet-oss.png',
+    href: 'https://ebet-oss.tesda.gov.ph/',
+    tags: ['Project Manager', 'TESDA'],
+    desc: "TESDA's one-stop shop for Enterprise-Based Education and Training, where enterprises register and BIR officers have dedicated access. I serve as the Project Manager, working with the development team.",
+  },
+  {
+    title: 'Biometric Attendance System',
+    img: '/images/bsrs.png',
+    href: 'https://bsrs.tesda.gov.ph/',
+    tags: ['Laravel', 'Enhancements'],
+    desc: 'A Laravel-based Biometric Scholarship Registration System for TESDA. While not part of the initial development, I was responsible for system enhancements and implementing additional features.',
+  },
+  {
+    title: 'Inventory Management System',
+    img: '/images/inventory.png',
+    href: null,
+    tags: ['Laravel', 'NuxtJS'],
+    desc: 'A full-stack Laravel and NuxtJS powered inventory system developed for the Philippine Merchant Marine Academy, enabling efficient tracking, management, and reporting of government-owned assets.',
+  },
+  {
+    title: 'Registrar Management System',
+    img: '/images/registrar.jpeg',
+    href: null,
+    tags: ['Laravel', 'NuxtJS'],
+    desc: 'A full-stack Laravel and NuxtJS powered registrar system developed for the Philippine Merchant Marine Academy, designed to streamline student records, enrollment processes, and academic reporting.',
+  },
+  {
+    title: 'Car Rental Website',
+    img: '/images/Tara.png',
+    href: 'https://tara-rentals-front.vercel.app/#/',
+    tags: ['VueJS'],
+    desc: 'A modern car rental platform built using VueJS with a responsive interface, booking management, and user-friendly design.',
+  },
+  {
+    title: 'Cultural Storytelling Website',
+    img: '/images/cultural.png',
+    href: 'https://rural-royalties-iteration3.vercel.app/',
+    tags: ['NuxtJS'],
+    desc: "A digital platform built using NuxtJS that amplifies the voices and stories of Pampanga's drag queens, highlighting culture, identity, and community through engaging visuals and narratives.",
+  },
+  {
+    title: 'Mobile App — UI/UX',
+    img: '/images/mobile-app-design.png',
+    href: 'https://www.figma.com/design/mYFP0GnK54Ph2gwk7ySy30/TARA-Mobile-App?node-id=1-2&t=cxpxy2TirU1UPegk-1',
+    cta: 'View in Figma',
+    tags: ['Figma', 'UI/UX'],
+    desc: 'A Figma-based mockup of a modern car rental mobile app, designed with a clean interface for easy booking, car browsing, and user-friendly navigation.',
+  },
+];
 
-const handleResize = () => {
-  windowWidth.value = window.innerWidth;
-};
+const techStack = [
+  { name: 'CSS', icon: '/icons/css.png', note: '3+ years, responsive design' },
+  { name: 'HTML', icon: '/icons/html.png', note: '3+ years, semantic structure' },
+  { name: 'Laravel', icon: '/icons/laravel.png', note: '2+ years, APIs & enterprise systems' },
+  { name: 'VueJS', icon: '/icons/vue.png', note: '2 years, SPA & Inertia apps' },
+  { name: 'WordPress', icon: '/icons/wordpress.png', note: '1.5 years, themes & plugins' },
+  { name: 'AWS', icon: '/icons/aws.png', note: 'Basic deployment & S3' },
+  { name: 'MySQL', icon: '/icons/mysql.png', note: '2+ years, relational DB design' },
+];
 
-onMounted(() => {
-  window.addEventListener("resize", handleResize);
-});
-
-onUnmounted(() => {
-  window.removeEventListener("resize", handleResize);
-});
+const creative = [
+  { name: 'Premiere Pro', icon: '/icons/pr.png', note: 'Video editing for content' },
+  { name: 'Photoshop', icon: '/icons/ps.png', note: 'Graphic design & assets' },
+  { name: 'Canva', icon: '/icons/canva.png', note: 'Social media content' },
+  { name: 'Figma', icon: '/icons/figma.webp', note: 'UI/UX wireframes & prototypes' },
+];
 </script>
 
 <style>
-@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css");
-
-.swiper-button-prev,
-.swiper-button-next {
-  top: 40%;
-  /* vertically aligned */
-  color: #f97316;
-  /* orange-500 */
-  background: white;
-  border-radius: 9999px;
-  width: 40px;
-  height: 40px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-.swiper-button-prev::after,
-.swiper-button-next::after {
-  font-size: 18px;
-  /* arrow size */
-  font-weight: bold;
-}
-
-.star {
-  animation: glow 1s infinite alternate;
-}
-
-@keyframes glow {
-  from {
-    text-shadow: 0 0 1px yellow, 0 0 1px yellow, 0 0 2px yellow, 0 0 3px yellow;
-    /* opacity: 1; */
-  }
-
-  to {
-    text-shadow: 0 0 5px yellow, 0 0 5px yellow, 0 0 6px yellow, 0 0 7px yellow;
-    /* opacity: 0; */
-  }
-}
-
-.box {
-  /* width: 60vmin;
-  height: 50vmin; */
-  /* display: grid;
-  place-content: center; */
-  /* color: rgb(1, 1, 1); */
-  /* text-shadow: 0 1px 0 #000; */
-
-  --border-angle: 0turn;
-  --main-bg: conic-gradient(from var(--border-angle),
-      #ffff,
-      #ffff 5%,
-      #ffff 60%,
-      #ffff 95%);
-
-  border: solid 5px transparent;
-  border-radius: 2em;
-  --gradient-border: conic-gradient(from var(--border-angle),
-      transparent 25%,
-      rgb(255, 72, 0),
-      rgb(255, 128, 0) 99%,
-      transparent);
-
-  background: var(--main-bg) padding-box, var(--gradient-border) border-box,
-    var(--main-bg) border-box;
-
-  background-position: center center;
-
-  animation: bg-spin 3s linear infinite;
-
-  @keyframes bg-spin {
-    to {
-      --border-angle: 1turn;
-    }
-  }
-
-  &:hover {
-    animation-play-state: paused;
-  }
-}
-
-@property --border-angle {
-  syntax: "<angle>";
-  inherits: true;
-  initial-value: 0turn;
-}
-
-.mask-wave {
-  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><path fill='white' d='M42.8,-71.7C55.2,-65.5,66.7,-55.3,72.4,-42.3C78.1,-29.3,78,-13.7,75.9,1.4C73.9,16.6,69.9,33.2,60.2,45.6C50.5,58,35.1,66.2,19.4,70.4C3.6,74.6,-12.5,74.9,-28.1,69.8C-43.7,64.7,-58.9,54.3,-67.3,40C-75.8,25.7,-77.5,7.5,-74.6,-9.5C-71.7,-26.6,-64.1,-42.6,-51.7,-48.7C-39.3,-54.8,-22.2,-50.9,-6.3,-52.3C9.5,-53.7,19.1,-60,31.1,-66.6C43.2,-73.2,57.6,-79.1,70.3,-73.3C82.9,-67.6,93.9,-50.1,96.9,-31.2C100,-12.2,95.1,7.2,88.3,25.1C81.5,43,72.7,59.4,61.4,72.8C50.1,86.3,36.3,96.7,20.7,103.6C5.1,110.6,-12.2,114.1,-29.7,112.8C-47.2,111.6,-64.9,105.5,-77.2,94.5C-89.4,83.5,-96.3,67.3,-97.6,50.6C-98.9,33.8,-94.8,16.9,-87.1,1.2C-79.4,-14.5,-68,-29.1,-55.4,-40.1C-42.9,-51.1,-28.6,-58.5,-14.2,-61.2C0.3,-63.8,14.6,-61.7,28.7,-58.1C42.8,-54.4,57.4,-49,70.1,-39.8C82.8,-30.7,93.5,-17.9,96.8,-4.3C100,9.3,95.8,22.6,87.5,34.6C79.1,46.5,67.6,57.5,54.2,65.8C40.9,74.2,25.5,79.1,9.9,82.1C-5.7,85.1,-21.3,86.4,-36.5,85.2C-51.7,84,-66.7,80.5,-75.4,69.8C-84.1,59.2,-86.6,42.4,-88.7,27.3C-90.8,12.2,-86.9,-2.8,-81,-16.3C-75.1,-29.9,-66.4,-42.7,-54.7,-51.6C-42.9,-60.5,-28.5,-64.8,-13.5,-68.4C1.5,-72,16.6,-74.2,31.7,-72.9C46.9,-71.6,62.2,-66.8,75.8,-58.2C89.4,-49.7,101,-37.4,106.6,-23.5C112.3,-9.7,111.6,5.8,107.2,20.3C102.8,34.8,91.8,48.1,77.8,57.6C63.8,67.2,47.7,76.2,31.1,80.7C14.6,85.2,-2.5,84.6,-19.6,82.3C-36.7,80,-53.8,76.9,-65.5,65.9C-77.2,54.9,-83.6,41.1,-88,26.7C-92.4,12.2,-94.4,-3.2,-90.8,-17.9C-87.3,-32.6,-77.8,-46.2,-64.2,-55.6C-50.6,-64.9,-33.8,-70.7,-16.9,-74.2C0.1,-77.6,17.7,-77.6,34.1,-74.1C50.5,-70.6,67.7,-61.6,79.4,-52.2C91,-42.8,99.5,-28.9,104.7,-14.7C109.8,-0.6,110.8,13.6,105.8,28.2C100.7,42.7,91.7,55.5,78.2,65.4C64.8,75.3,48.4,84.2,31.4,90.8C14.4,97.4,-2.9,100.4,-19.9,99.9C-36.9,99.4,-53.6,96.1,-67.1,86.3C-80.5,76.5,-89.1,59.6,-92.4,43.1C-95.7,26.6,-92.9,10.3,-85.9,-5.5C-78.9,-21.3,-67.9,-36.6,-54.2,-47.2C-40.5,-57.8,-24.2,-64.9,-8,-67.1C8.3,-69.2,16.7,-66.7,28.2,-64.8C39.6,-62.8,54.5,-60.3,67.8,-52.6C81,-45,92.6,-32.3,96.4,-18.5C100.2,-4.7,96.1,9.2,88.2,22.2C80.3,35.2,68.2,47.2,55.8,55.1C43.5,63.1,29.2,69.1,15.1,70.8C1.1,72.6,-13.1,71.1,-27.8,68.2C-42.5,65.3,-57.4,59.8,-67.2,50.7C-76.9,41.6,-86,29.1,-89.9,14.6C-93.7,-0.1,-92.9,-14.4,-86.6,-28.2C-80.2,-41.9,-67.6,-55.2,-54.7,-65.6C-41.9,-76,-27.8,-82.7,-13.5,-84.8C1.3,-86.9,16.7,-89,30.8,-85.5C44.8,-82,58.7,-74.2,70.2,-63.3C81.8,-52.5,91.3,-39,94.8,-24.3C98.3,-9.6,96.1,4.5,91.5,17.6C86.9,30.8,75.5,43.5,62.3,54.5C49.2,65.4,35.3,74.3,21.3,77.6C7.4,80.8,-7.5,82.6,-22.7,81.4C-37.9,80.1,-53.1,78.4,-64.3,67.7C-75.5,57,-82,43.7,-84.2,28.6C-86.4,13.5,-82.1,-1.9,-74.3,-16.1C-66.6,-30.2,-55.4,-43.6,-42.2,-53.2C-29,-62.9,-14.5,-68.8,0.3,-69.3Z' transform='translate(100 100)'/></svg>");
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-size: cover;
-  -webkit-mask-position: center;
-  mask-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><path fill='white' d='M42.8,-71.7C55.2,-65.5,66.7,-55.3,72.4,-42.3C78.1,-29.3,78,-13.7,75.9,1.4C73.9,16.6,69.9,33.2,60.2,45.6C50.5,58,35.1,66.2,19.4,70.4C3.6,74.6,-12.5,74.9,-28.1,69.8C-43.7,64.7,-58.9,54.3,-67.3,40C-75.8,25.7,-77.5,7.5,-74.6,-9.5C-71.7,-26.6,-64.1,-42.6,-51.7,-48.7C-39.3,-54.8,-22.2,-50.9,-6.3,-52.3C9.5,-53.7,19.1,-60,31.1,-66.6C43.2,-73.2,57.6,-79.1,70.3,-73.3C82.9,-67.6,93.9,-50.1,96.9,-31.2C100,-12.2,95.1,7.2,88.3,25.1C81.5,43,72.7,59.4,61.4,72.8C50.1,86.3,36.3,96.7,20.7,103.6C5.1,110.6,-12.2,114.1,-29.7,112.8C-47.2,111.6,-64.9,105.5,-77.2,94.5C-89.4,83.5,-96.3,67.3,-97.6,50.6C-98.9,33.8,-94.8,16.9,-87.1,1.2C-79.4,-14.5,-68,-29.1,-55.4,-40.1C-42.9,-51.1,-28.6,-58.5,-14.2,-61.2C0.3,-63.8,14.6,-61.7,28.7,-58.1C42.8,-54.4,57.4,-49,70.1,-39.8C82.8,-30.7,93.5,-17.9,96.8,-4.3C100,9.3,95.8,22.6,87.5,34.6C79.1,46.5,67.6,57.5,54.2,65.8C40.9,74.2,25.5,79.1,9.9,82.1C-5.7,85.1,-21.3,86.4,-36.5,85.2C-51.7,84,-66.7,80.5,-75.4,69.8C-84.1,59.2,-86.6,42.4,-88.7,27.3C-90.8,12.2,-86.9,-2.8,-81,-16.3C-75.1,-29.9,-66.4,-42.7,-54.7,-51.6C-42.9,-60.5,-28.6,-64.8,-14.2,-61.2C0.3,-63.8,14.6,-61.7,28.7,-58.1C42.8,-54.4,57.4,-49,70.1,-39.8C82.8,-30.7,93.5,-17.9,96.8,-4.3C100,9.3,95.8,22.6,87.5,34.6C79.1,46.5,67.6,57.5,54.2,65.8C40.9,74.2,25.5,79.1,9.9,82.1C-5.7,85.1,-21.3,86.4,-36.5,85.2C-51.7,84,-66.7,80.5,-75.4,69.8C-84.1,59.2,-86.6,42.4,-88.7,27.3C-90.8,12.2,-86.9,-2.8,-81,-16.3C-75.1,-29.9,-66.4,-42.7,-54.7,-51.6C-42.9,-60.5,-28.6,-64.8,-14.2,-61.2C0.3,-63.8,14.6,-61.7,28.7,-58.1C42.8,-54.4,57.4,-49,70.1,-39.8C82.8,-30.7,93.5,-17.9,96.8,-4.3C100,9.3,95.8,22.6,87.5,34.6C79.1,46.5,67.6,57.5,54.2,65.8C40.9,74.2,25.5,79.1,9.9,82.1C-5.7,85.1,-21.3,86.4,-36.5,85.2C-51.7,84,-66.7,80.5,-75.4,69.8C-84.1,59.2,-86.6,42.4,-88.7,27.3C-90.8,12.2,-86.9,-2.8,-81,-16.3C-75.1,-29.9,-66.4,-42.7,-54.7,-51.6C-42.9,-60.5,-28.6,-64.8,-14.2,-61.2C0.3,-63.8,14.6,-61.7,28.7,-58.1Z' transform='translate(100 100)'/></svg>");
-  mask-repeat: no-repeat;
-  mask-size: cover;
-  mask-position: center;
+/* With motion on, the pinned track is driven by scroll, so stop native sideways scrolling. */
+.work.is-pinned {
+  overflow: hidden;
 }
 </style>

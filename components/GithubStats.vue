@@ -3,23 +3,11 @@ const username = "zanderroi";
 </script>
 
 <template>
-  <section class="flex flex-col items-center gap-6 py-10 p-4">
-    <!-- GitHub Contribution Graph -->
-    <div class="w-full max-w-4xl">
-      <img
-        :src="`https://ghchart.rshah.org/${username}`"
-        alt="GitHub Contribution Graph"
-        class="rounded-lg shadow-md w-full"
-      />
+  <div class="github-card overflow-hidden rounded-3xl border border-white/10 bg-white p-4 sm:p-6">
+    <!-- Keep the graph legible on phones by letting it scroll sideways instead of shrinking -->
+    <div class="overflow-x-auto">
+      <img :src="`https://ghchart.rshah.org/f97316/${username}`" :alt="`GitHub contribution graph for ${username}`"
+        class="min-w-[680px] w-full" loading="lazy" decoding="async" width="663" height="104" />
     </div>
-
-    <!-- GitHub Stats Card -->
-    <!-- <div class="w-full max-w-md">
-      <img
-        :src="`https://github-readme-stats.vercel.app/api?username=${username}&show_icons=true&theme=radical`"
-        alt="GitHub Stats"
-        class="rounded-lg shadow-md"
-      />
-    </div> -->
-  </section>
+  </div>
 </template>
