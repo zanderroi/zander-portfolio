@@ -1,5 +1,8 @@
 // Shared site state and helpers used by the layout and the page.
 
+// Public address of the site; used for canonical URL, sitemap and social previews.
+export const SITE_URL = 'https://zander-portfolio.vercel.app';
+
 export const CONTACT = {
   email: 'zandertabelona@gmail.com',
   linkedin: 'https://www.linkedin.com/in/zndrroi/',

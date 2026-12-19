@@ -24,10 +24,6 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'en' },
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        {
-          name: 'description',
-          content: 'Portfolio of Zander Roi Tabelona, an IT Project Manager who turns complex business requirements into high-impact digital solutions.'
-        },
         { name: 'theme-color', content: '#0a0a0b' }
       ],
       link: [

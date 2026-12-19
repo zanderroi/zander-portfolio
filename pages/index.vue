@@ -248,10 +248,75 @@
 </template>
 
 <script setup>
-import { CONTACT, useCvModal, useScrollTo, useCopyEmail } from '~/composables/useSite';
+import { CONTACT, SITE_URL, useCvModal, useScrollTo, useCopyEmail } from '~/composables/useSite';
 import { usePortfolioMotion } from '~/composables/usePortfolioMotion';
 
 definePageMeta({ layout: 'default' });
+
+/* ---------- SEO: help search engines match this page to "Zander Roi Tabelona" ---------- */
+const SEO_TITLE = 'Zander Roi Tabelona — IT Project Manager & Developer';
+const SEO_DESCRIPTION =
+  'Zander Roi Tabelona is an IT Project Manager and developer in the Philippines who turns complex business requirements into high-impact digital solutions. Explore projects, tech stack and CV.';
+const OG_IMAGE = `${SITE_URL}/og-image.png`;
+
+useSeoMeta({
+  title: SEO_TITLE,
+  description: SEO_DESCRIPTION,
+  author: 'Zander Roi Tabelona',
+  robots: 'index, follow, max-image-preview:large',
+  ogType: 'profile',
+  ogSiteName: 'Zander Roi Tabelona',
+  ogTitle: SEO_TITLE,
+  ogDescription: SEO_DESCRIPTION,
+  ogUrl: `${SITE_URL}/`,
+  ogImage: OG_IMAGE,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: 'Zander Roi Tabelona, IT Project Manager & Developer',
+  profileFirstName: 'Zander Roi',
+  profileLastName: 'Tabelona',
+  twitterCard: 'summary_large_image',
+  twitterTitle: SEO_TITLE,
+  twitterDescription: SEO_DESCRIPTION,
+  twitterImage: OG_IMAGE,
+});
+
+useHead({
+  link: [{ rel: 'canonical', href: `${SITE_URL}/` }],
+  script: [
+    {
+      // Structured data: tells Google this page is the profile of a specific person.
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        url: `${SITE_URL}/`,
+        name: SEO_TITLE,
+        mainEntity: {
+          '@type': 'Person',
+          name: 'Zander Roi Tabelona',
+          alternateName: ['Zander Tabelona', 'Zander Roi', 'zndrroi', 'zanderroi'],
+          givenName: 'Zander Roi',
+          familyName: 'Tabelona',
+          jobTitle: 'IT Project Manager',
+          description: SEO_DESCRIPTION,
+          url: `${SITE_URL}/`,
+          image: `${SITE_URL}/images/profile.jpg`,
+          email: `mailto:${CONTACT.email}`,
+          worksFor: {
+            '@type': 'GovernmentOrganization',
+            name: 'Technical Education and Skills Development Authority (TESDA)',
+            url: 'https://www.tesda.gov.ph/',
+          },
+          alumniOf: { '@type': 'CollegeOrUniversity', name: 'Technological University of the Philippines' },
+          address: { '@type': 'PostalAddress', addressCountry: 'PH' },
+          knowsAbout: ['IT Project Management', 'Laravel', 'Vue.js', 'Nuxt', 'MySQL', 'UI/UX Design', 'Figma'],
+          sameAs: [CONTACT.linkedin, 'https://github.com/zanderroi'],
+        },
+      }),
+    },
+  ],
+});
 
 const root = ref(null);
 const cvOpen = useCvModal();

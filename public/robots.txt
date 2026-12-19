@@ -1,1 +1,4 @@
+User-agent: *
+Allow: /
 
+Sitemap: https://zander-portfolio.vercel.app/sitemap.xml
