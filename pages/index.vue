@@ -262,6 +262,18 @@ useHead({
   link: [{ rel: 'canonical', href: `${SITE_URL}/` }],
   script: [
     {
+      // Site name shown above the result in Google (instead of the host, "Vercel").
+      // Google reads this only from the homepage, and `url` must match the canonical URL.
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'Zander Roi Tabelona',
+        alternateName: ['Zander Tabelona', 'zander.roi'],
+        url: `${SITE_URL}/`,
+      }),
+    },
+    {
       // Structured data: tells Google this page is the profile of a specific person.
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
